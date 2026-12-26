@@ -1,3 +1,59 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+  /* Colour tokens as "R G B" so Tailwind can apply opacity. */
+  :root {
+    color-scheme: dark;
+    --page: 0 0 0;
+    --panel: 15 23 42;
+    --ink: 243 244 246;
+    --muted: 203 213 225;
+    --field: 31 41 55;
+    --field-border: 122 134 154;
+    --tray: 51 65 85;
+    --item: 39 39 42;
+    --danger-text: 252 165 165;
+    --focus: 165 180 252;
+
+    /* Solid buttons look the same in both themes. */
+    --accent: 79 70 229;
+    --accent-hover: 67 56 202;
+    --danger: 220 38 38;
+    --danger-hover: 185 28 28;
+    --on-solid: 255 255 255;
+  }
+
+  [data-theme='light'] {
+    color-scheme: light;
+    --page: 203 213 225;
+    --panel: 248 250 252;
+    --ink: 15 23 42;
+    --muted: 71 85 105;
+    --field: 255 255 255;
+    --field-border: 100 116 139;
+    --tray: 226 232 240;
+    --item: 255 255 255;
+    --danger-text: 185 28 28;
+    --focus: 67 56 202;
+  }
+
+  /* Keeps a focused control from scrolling to a stop behind the undo bar. */
+  html {
+    scroll-padding-bottom: 6rem;
+  }
+
+  :focus-visible {
+    outline: 3px solid rgb(var(--focus));
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
